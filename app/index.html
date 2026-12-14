@@ -2,45 +2,75 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>심해 수온 어림 도구</title>
 <style>
-body{margin:0;font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;color:#1d1d1f;background:#fbfaf7}
-main{max-width:680px;margin:auto;padding:24px}h1{font-size:1.6rem;line-height:1.35;margin-bottom:.2em}
-h2{font-size:1.15rem;margin-top:2.2em;border-top:1px solid #ddd;padding-top:1em}
-label{display:inline-block;margin:0 12px 8px 0}input,select,button{font:inherit;padding:6px 10px}input{width:7em}
-output{display:block;min-height:1.7em;margin-top:8px;font-weight:600}small{color:#555}a{color:#0b57a4}
-</style></head><body><main>
-<p><small>논문: 심해 수온의 위도대 간 수렴 여부 검증 (김도연)</small></p>
+:root{--deep:#0b2a43;--sea:#0f6e8c;--ink:#17232d;--sub:#5b6b78;--line:#dbe4ea;--bg:#eef3f6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all}
+header{background:linear-gradient(#14506e,var(--deep));color:#fff;padding:40px 20px 72px}
+.wrap{max-width:960px;margin:auto}
+header p{margin:0;color:#b9d6e4;font-size:.9rem}
+h1{margin:10px 0;font-size:clamp(1.4rem,4vw,2rem);line-height:1.4;max-width:30em}
+main{max-width:1000px;margin:-44px auto 0;padding:0 20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 20px #0b2a4314}
+h2{margin:0 0 16px;font-size:1.05rem;line-height:1.45;min-height:3em}
+h2 span{display:block;color:var(--sea);font-size:.8rem}
+form{display:flex;flex-wrap:wrap;gap:12px}
+label{flex:1 1 90px;display:grid;gap:4px;font-size:.85rem;color:var(--sub)}
+input,select,button{font:inherit;font-size:1rem;width:100%;height:44px;border-radius:8px}
+input,select{border:1px solid #b8c6d0;padding:0 10px;background:#fff;color:var(--ink)}
+button{border:0;background:var(--sea);color:#fff;font-weight:700;cursor:pointer}
+button:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+output{flex-basis:100%;display:block;min-height:96px;border-top:1px solid var(--line);padding-top:14px}
+output:empty::before{content:"버튼을 누르면 결과가 여기에 나옵니다.";color:var(--sub);font-size:.9rem}
+.big{display:block;font-size:2rem;font-weight:800;line-height:1.2;color:var(--deep)}
+.big.no{color:#a14a12}.error{color:#b3261e;font-weight:600}
+output small{display:block;color:var(--sub)}
+.bar{height:8px;border-radius:4px;background:var(--sea);margin:4px 0 10px}
+footer{max-width:1000px;margin:28px auto;padding:0 20px;color:var(--sub);font-size:.85rem}
+a{color:var(--sea)}
+</style></head><body>
+<header><div class="wrap">
+<p>논문: 심해 수온의 위도대 간 수렴 여부 검증 (김도연)</p>
 <h1>이 앱은 바다를 공부하거나 발표를 준비하는 학생이 위도와 수심에 따른 수온을 관측값으로 확인하도록 돕습니다.</h1>
 <p>"깊은 바다는 어디나 수온이 비슷하다"는 말이 어디까지 맞는지도 함께 확인합니다.</p>
-
-<h2>1. 이 위도, 이 수심은 몇 도일까?</h2>
-<form id="f1"><label>위도(남위는 -) <input name="a" inputmode="decimal" value="35"></label>
-<label>수심 <select name="d"></select></label><button>수온 보기</button><output></output></form>
-
-<h2>2. 두 곳은 얼마나 다를까?</h2>
-<form id="f2"><label>위도 A <input name="a" inputmode="decimal" value="10"></label><label>위도 B <input name="b" inputmode="decimal" value="70"></label>
-<label>수심 <select name="d"></select></label><button>비교하기</button><output></output></form>
-
-<h2>3. 이 수심이면 "어디나 비슷하다"고 말해도 될까?</h2>
-<form id="f3"><label>수심 <select name="d"></select></label><button>판정하기</button><output></output></form>
-<p><small>판정 기준(자료 분석 전에 정함): 위도대 평균의 최대-최소 차이가 3.0 °C 이하이고 표층(10 m) 차이의 20% 이하. 3.0 °C와 20%는 문헌 근거가 있는 값이 아니라 이 연구에서 정한 값입니다.</small></p>
-
-<h2>읽기 전에</h2>
-<p><small>Argo 공개 관측 자료(IFREMER, 2023년 1월·7월 각 첫 주)의 평균입니다. 특정 지점의 실측값이나 예보가 아니며, 다른 해·계절에는 다를 수 있습니다. "±"는 관측값의 표준편차입니다. <a href="https://github.com/newpy15/deep-sea-argo-temperature">자료와 분석 코드</a> · <a href="../">포트폴리오</a></small></p>
+</div></header>
+<main>
+<section><h2><span>1. 찾아보기</span>이 위도, 이 수심은 몇 도일까?</h2>
+<form id="f1"><label>위도 (남위는 -)<input name="a" inputmode="decimal" value="35"></label><label>수심<select name="d"></select></label><button>수온 보기</button><output aria-live="polite"></output></form></section>
+<section><h2><span>2. 비교하기</span>두 곳은 얼마나 다를까?</h2>
+<form id="f2"><label>위도 A<input name="a" inputmode="decimal" value="10"></label><label>위도 B<input name="b" inputmode="decimal" value="70"></label><label>수심<select name="d"></select></label><button>비교하기</button><output aria-live="polite"></output></form></section>
+<section><h2><span>3. 판정하기</span>이 수심이면 "어디나 비슷하다"고 말해도 될까?</h2>
+<form id="f3"><label>수심<select name="d"></select></label><button>판정하기</button><output aria-live="polite"></output></form></section>
 </main>
+<footer>
+<p>판정 기준(자료 분석 전에 정함): 위도대 평균의 최대-최소 차이가 3.0 °C 이하이고 표층(10 m) 차이의 20% 이하. 3.0 °C와 20%는 문헌 근거가 있는 값이 아니라 이 연구에서 정한 값입니다.</p>
+<p>Argo 공개 관측 자료(IFREMER, 2023년 1월·7월 각 첫 주)의 평균입니다. 특정 지점의 실측값이나 예보가 아니며, 다른 해·계절에는 다를 수 있습니다. "±"는 관측값의 표준편차입니다. <a href="https://github.com/newpy15/deep-sea-argo-temperature">자료와 분석 코드</a> · <a href="../">포트폴리오</a></p>
+</footer>
 <script src="logic.js"></script>
 <script>
 for (const s of document.querySelectorAll('select[name=d]'))
   for (const d of Object.keys(SPREAD)) s.add(new Option(d + ' m', d, false, d === '1000'));
+// 결과 HTML에는 내장 데이터와 고정 문구만 들어갑니다(입력값을 그대로 넣지 않음).
 const show = (id, fn) => {
   const f = document.getElementById(id);
-  f.addEventListener('submit', ev => { ev.preventDefault(); f.querySelector('output').textContent = fn(Object.fromEntries(new FormData(f))); });
+  f.addEventListener('submit', ev => { ev.preventDefault(); f.querySelector('output').innerHTML = fn(Object.fromEntries(new FormData(f))); });
 };
-const line = r => `${NAME[r.band]} 평균 ${r.mean} °C (±${r.sd}, 관측 ${r.n.toLocaleString()}건)`;
-show('f1', v => { const r = estimate(v.a, v.d); return r.error || line(r); });
-show('f2', v => { const r = compare(v.a, v.b, v.d); return r.error || `A: ${line(r.x)} / B: ${line(r.y)} / 평균 차이 ${r.diff} °C`; });
+const error = m => `<span class="error">${m}</span>`;
+const detail = r => `±${r.sd} · 관측 ${r.n.toLocaleString()}건`;
+const bar = t => `<div class="bar" style="width:${Math.max(2, Math.min(100, t / 30 * 100))}%"></div>`;
+show('f1', v => {
+  const r = estimate(v.a, v.d);
+  return r.error ? error(r.error) : `${NAME[r.band]} 평균<span class="big">${r.mean} °C</span><small>${detail(r)}</small>`;
+});
+show('f2', v => {
+  const r = compare(v.a, v.b, v.d);
+  if (r.error) return error(r.error);
+  const row = (k, x) => `<small>${k} ${NAME[x.band]} <b>${x.mean} °C</b> · ${detail(x)}</small>${bar(x.mean)}`;
+  return `평균 차이<span class="big">${r.diff} °C</span>${row('A', r.x)}${row('B', r.y)}`;
+});
 show('f3', v => {
   const r = similar(v.d);
-  return `${r.pass ? '말할 수 있습니다' : '아직 말하기 어렵습니다'}. 위도대 간 차이 ${r.spread} °C, 표층 차이의 ${Math.round(r.ratio * 100)}%.`;
+  return `<span class="big${r.pass ? '' : ' no'}">${r.pass ? '말할 수 있어요' : '아직 어려워요'}</span><small>위도대 간 차이 ${r.spread} °C, 표층 차이의 ${Math.round(r.ratio * 100)}%</small>`;
 });
 </script>
 </body></html>
